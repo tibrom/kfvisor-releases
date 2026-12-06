@@ -28,7 +28,7 @@ When KfVisor opens for the first time, the cluster list on the left sidebar is e
 
 ## Adding a cluster
 
-The cluster form has three tabs: **Connection**, **Security**, and **Integrations**.
+The cluster form has four tabs: **Connection**, **Security**, **Integrations**, and **SSH Tunnel**.
 
 ### Connection tab
 
@@ -36,9 +36,11 @@ The cluster form has three tabs: **Connection**, **Security**, and **Integration
 | --- | --- |
 | Name | Label for this profile (e.g. `prod`, `local`) |
 | Bootstrap Servers | One or more `host:port` addresses, comma-separated |
-| SASL Mechanism | None, PLAIN, SCRAM-SHA-256, or SCRAM-SHA-512 |
+| SASL Mechanism | None, PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, or AWS MSK IAM |
 
-When SASL is set to anything other than None, two additional fields appear: **Username** and **Password**. A **Save password** checkbox controls whether the password is stored locally.
+When SASL is set to PLAIN or SCRAM, two additional fields appear: **Username** and **Password**. A **Save password** checkbox controls whether the password is stored locally.
+
+When **AWS MSK IAM** is selected, TLS is enabled automatically and the form shows **AWS Region** (required) and optional **Access Key ID / Secret** fields. Leave the key fields blank to use environment variables or `~/.aws/credentials`.
 
 ```
 localhost:9092
@@ -66,6 +68,10 @@ CA certificate, client certificate, and client key fields are all optional. Path
 | Schema Registry URL | Base URL of the Schema Registry REST API (optional) |
 
 Kafka Connect and Schema Registry each support independent **Basic Auth** credentials (username + password) and a custom **CA certificate** path.
+
+### SSH Tunnel tab
+
+Enable an SSH tunnel if the cluster is not directly reachable from your machine. Enter the **Bastion Host**, **Port**, **Username**, and choose an auth method: **Private Key**, **Password**, or **SSH Agent**. See [Clusters and Connection Security](clusters.md#cluster-form--ssh-tunnel-tab) for details.
 
 Click **Add & Connect** to save the profile and connect immediately.
 

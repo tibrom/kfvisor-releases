@@ -15,6 +15,10 @@ You can sort the list by clicking column headers:
 
 > **Note:** The message count is an estimate based on partition offsets. It may differ from the actual number of records after log compaction.
 
+### Bookmarks / Favorites
+
+Click the **star icon** on any topic row to bookmark it. Bookmarked topics appear in a **Favorites** section at the top of the sidebar for quick one-click navigation. Bookmarks persist across restarts and are removed automatically when the cluster is deleted.
+
 ## Topic detail
 
 Click a topic name to open its detail view. The header shows the topic name and a **Produce** button. Four tabs are available: **Partitions**, **Messages**, **Topic Consumers**, and **Config**.
@@ -35,7 +39,7 @@ Under-replicated partitions are highlighted with a yellow background and an **!*
 
 ### Topic Consumers tab
 
-Lists consumer groups that have committed offsets for this topic, with their state, member count, and current lag.
+Lists consumer groups that have committed offsets for this topic, with their state, member count, and current lag. Click a consumer group row to navigate directly to the **Consumers** view with that group pre-selected.
 
 ## Configuration
 

@@ -64,7 +64,7 @@ The detail panel shows the full key and value with a decoder selector for each, 
 
 ### Value decoders
 
-The value decoder has one additional option beyond the key decoders:
+The value decoder has additional options beyond the key decoders:
 
 | Decoder | Use |
 | --- | --- |
@@ -74,10 +74,13 @@ The value decoder has one additional option beyond the key decoders:
 | Hex | Raw bytes as hexadecimal pairs |
 | Base64 | Decode a Base64-encoded text value |
 | **Avro (SR)** | Confluent wire-format Avro, decoded using Schema Registry |
+| **Protobuf** | Decode binary Protobuf messages using a `.proto` schema file |
 
-> **Avro decoding** requires a Schema Registry URL in the cluster's Integrations settings. Only values in Confluent Avro wire format (magic byte `0x00` + 4-byte schema ID) are decoded. Avro decoding is available for the **value only** — the key decoder does not include an Avro option.
+> **Avro decoding** requires a Schema Registry URL in the cluster's Integrations settings. Only values in Confluent Avro wire format (magic byte `0x00` + 4-byte schema ID) are decoded. Avro decoding is available for the **value only**.
 
-The decoder selection is remembered per topic and cluster for the current session.
+> **Protobuf decoding** — click the file picker icon next to the Protobuf decoder to select a `.proto` file. After loading the file, choose the message type from the dropdown. No `protoc` binary is required. Well-known types (`google.protobuf.Timestamp`, `Any`, `Duration`, etc.) are decoded correctly. The selected proto path and message type are saved per topic / cluster and restored on the next app launch.
+
+The decoder selection is remembered per topic and cluster and persists across restarts.
 
 > **64 KiB limit:** Key and value fields are truncated at 64 KiB. When truncation occurs, the original byte size is shown alongside a truncation badge. Full JSON or Avro decoding is not guaranteed for truncated data.
 
@@ -110,10 +113,23 @@ The panel keeps a history of the last 20 send attempts for the current session. 
 
 > **Known issue in this release:** The request tracking between UI and backend is not fully synchronised. Delivery confirmations (partition + offset) may not always appear in the history even when the message was successfully written. Treat the history as a best-effort log — confirm actual delivery by reading back from the topic if it matters.
 
+## Message filter
+
+The filter bar above the message table lets you narrow messages without leaving the topic.
+
+| Option | Description |
+| --- | --- |
+| Search field | Text or regex pattern to match against |
+| Scope | **All** · **Key** · **Value** · **Headers** |
+| Mode | **Text** (plain contains) or **Regex** |
+
+### Persistent filters
+
+The filter value is saved per topic and cluster. When you reopen a topic that had an active filter, it is restored automatically and a **Restored** badge appears. Click the **Reset** button to clear the saved filter.
+
 ## Limitations
 
 - No full-text search across the topic
-- No filter by JSONPath, key, or header value
 - No export or backup of messages
 - Historical read uses a dedicated consumer with auto-commit disabled; it does not affect offset positions of your application's consumer groups
 

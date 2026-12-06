@@ -8,6 +8,8 @@ Click **Diagnose** next to a failing cluster. The panel opens and runs all stage
 
 ## Diagnostic stages
 
+### Standard stages
+
 The test runs five stages in sequence:
 
 | Stage | What it checks |
@@ -19,6 +21,26 @@ The test runs five stages in sequence:
 | **Metadata Fetch** | Requests Kafka cluster metadata to confirm protocol compatibility |
 
 A stage marked with **—** (skipped) means the configuration does not use that mechanism — it is not an error.
+
+### SSH Bastion stages
+
+When an SSH tunnel is configured, three additional stages run **before** the standard Kafka stages:
+
+| Stage | What it checks |
+| --- | --- |
+| **SSH Bastion Connect** | Opens a TCP connection to the bastion host and completes the SSH handshake |
+| **SSH Bastion Auth** | Authenticates with the configured method (key / password / agent) and reports a specific error on failure |
+| **SSH Tunnel Forward** | Opens an SSH channel and verifies that the Kafka port is reachable from the bastion |
+
+If all three SSH stages pass, the remaining TLS / SASL / Metadata stages run through the tunnel.
+
+Common SSH stage failures:
+
+| Stage | Likely cause |
+| --- | --- |
+| SSH Bastion Connect | Bastion hostname wrong, port blocked by firewall, or bastion unreachable |
+| SSH Bastion Auth | Wrong key path, incorrect passphrase, password rejected, or agent not running |
+| SSH Tunnel Forward | Bastion cannot reach the Kafka broker on the configured port |
 
 ## Reading results
 

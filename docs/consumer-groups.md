@@ -12,6 +12,8 @@ Filter by state using the buttons above the list:
 | --- | --- | --- |
 | **Stable** | Green | All members are assigned and consuming |
 | **Rebalancing** | Yellow | The group is mid-rebalance; assignments are changing |
+| **Assigning** | Yellow | Kafka 3.7+ (KIP-848): partitions are being assigned |
+| **Reconciling** | Yellow | Kafka 3.7+ (KIP-848): members are reconciling assignments |
 | **Empty** | Gray | No active members; offsets may still be committed |
 | **Dead** | Red | The group has been cleaned up or never fully initialised |
 
@@ -21,6 +23,14 @@ The **Lag** column shows the total lag. Lag is color-coded:
 - **Normal text** — under 1 000
 - **Yellow** — 1 000 to 99 999
 - **Red** — 100 000 or more
+
+A **trend indicator** appears next to the lag value based on the in-memory lag history:
+
+| Indicator | Meaning |
+| --- | --- |
+| ▲ (red) | Lag is growing |
+| — (grey) | Lag is stable |
+| ▼ (green) | Lag is shrinking |
 
 If data is unavailable for a partition, the cell shows a dash.
 
@@ -39,7 +49,7 @@ Shows the group state with a plain-language description. A **hints box** (yellow
 
 These hints are based on the available metadata, not an automated root-cause analysis.
 
-A **lag history sparkline** shows total lag over the current session. This chart is in-memory and resets when the application is closed.
+A **lag history chart** shows total lag over time — up to 60 data points sampled every 30 seconds. The chart resets when a different group is selected or when the application is closed.
 
 ### Members tab
 

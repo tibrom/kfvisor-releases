@@ -33,7 +33,7 @@ The latest release is available on the [Releases page](https://github.com/tibrom
 2. Click **+ Add** and fill in:
    - **Name** — a label for this cluster (e.g. `prod`, `local`)
    - **Bootstrap Servers** — e.g. `kafka:9092`
-   - **SASL Mechanism** — PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, or None
+   - **SASL Mechanism** — PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, AWS MSK IAM, or None
    - **TLS/SSL** — enable if your cluster requires it
 3. Click **Add & Connect**. The status dot turns green when connected.
 
@@ -54,7 +54,12 @@ The latest release is available on the [Releases page](https://github.com/tibrom
 | ACLs — view, create, delete | ✓ |
 | Connection diagnostics | ✓ |
 | SASL/PLAIN, SCRAM-SHA-256, SCRAM-SHA-512, mTLS | ✓ |
-| Protobuf | Not in this release |
+| SSH Tunnel / Bastion | ✓ |
+| Protobuf decoder | ✓ |
+| AWS MSK IAM _(experimental)_ | ✓ |
+| Topic Bookmarks / Favorites | ✓ |
+| Persistent Topic Filters | ✓ |
+| Lag History chart | ✓ |
 | Kerberos / OAuthBearer | Not in this release |
 | Auto-update | Not in this release |
 
