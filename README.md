@@ -8,7 +8,7 @@ A desktop client for Apache Kafka. Browse topics and messages, inspect consumer 
 
 ## Download
 
-The latest release is available on the [Releases page](https://github.com/tibrom/kfvisor-releases/releases/latest).
+The latest release is **[v1.1.0](https://github.com/tibrom/kfvisor-releases/releases/tag/v1.1.0)**.
 
 | Platform | Architecture | Package |
 | --- | --- | --- |
